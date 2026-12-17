@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="340" viewBox="0 0 1120 340" role="img" aria-labelledby="title desc">
+  <title id="title">Saurabh Tiwari</title>
+  <desc id="desc">A black and neon-green developer banner with animated cyan, green, violet, and gold circuitry.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#050706"/><stop offset="1" stop-color="#0a1611"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#477b63"/><stop offset=".49" stop-color="#183a2b"/><stop offset="1" stop-color="#386fd2"/>
+    </linearGradient>
+    <linearGradient id="neonLine">
+      <stop stop-color="#89ffad"/><stop offset=".5" stop-color="#56f3cc"/><stop offset="1" stop-color="#9b8cff"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".79" cy=".57" r=".53">
+      <stop stop-color="#16ed8850"/><stop offset="1" stop-color="#16ed8800"/>
+    </radialGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#61dfa6" stroke-opacity=".10"/>
+    </pattern>
+    <clipPath id="frame"><rect x="1" y="1" width="1118" height="338" rx="24"/></clipPath>
+    <style>
+      .flow { stroke-dasharray: 12 160; animation: travel 6s linear infinite; }
+      .cyan { animation-duration: 8s; animation-delay: -3s; }
+      .violet { animation-duration: 9s; animation-delay: -5s; }
+      .amber { animation-duration: 7s; animation-delay: -1.6s; }
+      .led { animation: glow 3.4s ease-in-out infinite; }
+      .led2 { animation-delay: -1.3s; }
+      .led3 { animation-delay: -2.5s; }
+      .ring { animation: wave 4s ease-out infinite; transform-origin: 898px 178px; }
+      .ring2 { animation-delay: -2s; }
+      .cursor { animation: glow 2s ease-in-out infinite; }
+      @keyframes travel { to { stroke-dashoffset: -172; } }
+      @keyframes glow { 0%, 100% { opacity: .38; } 50% { opacity: 1; } }
+      @keyframes wave { 0% { transform: scale(.82); opacity: .62; } 100% { transform: scale(1.26); opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1120" height="340" fill="url(#background)"/>
+    <rect x="624" width="496" height="340" fill="url(#grid)"/>
+    <rect width="1120" height="340" fill="url(#halo)"/>
+    <path d="M671 0v340" stroke="#274f3d" stroke-opacity=".50"/>
+    <path d="M0 59h1120" stroke="#274f3d" stroke-opacity=".78"/>
+    <circle cx="37" cy="30" r="5" fill="#ffbc68" class="led"/>
+    <circle cx="57" cy="30" r="5" fill="#64e8ff" class="led led2"/>
+    <circle cx="77" cy="30" r="5" fill="#8bffa7" class="led led3"/>
+    <text x="100" y="35" fill="#9bb9ae" font-family="Consolas, monospace" font-size="15">saurabhedict</text>
+    <g font-family="Arial, Helvetica, sans-serif">
+      <text x="59" y="141" fill="#a3ffb8" font-size="23" font-weight="600" letter-spacing="2.6">SOFTWARE DEVELOPMENT</text>
+      <text x="55" y="211" fill="#e7fff0" font-weight="800" font-size="59" letter-spacing="-1.8">Saurabh Tiwari</text>
+      <text x="59" y="255" fill="#abdbca" font-size="25">Backend, full-stack, and AI agents</text>
+    </g>
+    <rect x="59" y="280" width="100" height="4" rx="2" fill="url(#neonLine)" class="cursor"/>
+    <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M681 112h69l53 36h43 M681 239h72l59-36h36 M948 153h36l48-48h73 M948 203h38l43 36h76" stroke="#27644d"/>
+      <path d="M681 112h69l53 36h43" stroke="#7dffa1" stroke-width="4" class="flow"/>
+      <path d="M681 239h72l59-36h36" stroke="#51dbff" stroke-width="4" class="flow cyan"/>
+      <path d="M948 153h36l48-48h73" stroke="#ad95ff" stroke-width="4" class="flow violet"/>
+      <path d="M948 203h38l43 36h76" stroke="#ffc766" stroke-width="4" class="flow amber"/>
+      <rect x="836" y="116" width="124" height="124" rx="31" stroke="#61f0a7" stroke-opacity=".55" class="ring"/>
+      <rect x="836" y="116" width="124" height="124" rx="31" stroke="#61f0a7" stroke-opacity=".24" class="ring ring2"/>
+      <rect x="848" y="128" width="100" height="100" rx="22" fill="#0b2118" stroke="#61f0a7"/>
+      <path d="M886 163l-15 15 15 15 M911 163l15 15-15 15" stroke="#a0ffb9" stroke-width="3.5"/>
+      <path d="M905 156l-14 44" stroke="#68e6d0" stroke-width="3"/>
+    </g>
+    <circle cx="749" cy="112" r="5" fill="#8bffa7" class="led"/>
+    <circle cx="1030" cy="239" r="5" fill="#ffc766" class="led led2"/>
+    <circle cx="1032" cy="105" r="5" fill="#ad95ff" class="led led3"/>
+  </g>
+  <rect x="1" y="1" width="1118" height="338" rx="24" fill="none" stroke="url(#edge)" stroke-width="2"/>
+</svg>
