@@ -20,6 +20,6 @@
   </defs>
   <rect x="1" y="1" width="1118" height="85" rx="17" fill="url(#surface)" stroke="#bc9dff" stroke-opacity=".40" stroke-width="2"/>
   <rect x="2" y="2" width="1116" height="83" rx="16" fill="url(#grid)"/>
-  <g class="arrive"><text x="39" y="54" fill="#ebfff3" font-size="30" font-weight="700">GitHub Copilot</text><text x="291" y="53" fill="#accaBC" font-size="21">AI coding assistant</text></g>
+  <g class="arrive"><text x="39" y="54" fill="#ebfff3" font-size="30" font-weight="700">GitHub Copilot</text><text x="291" y="53" fill="#accaBC" font-size="21">Saurabh’s coding assistant</text></g>
   <path d="M615 43h78l12-16 23 32 22-27 10 11h311" fill="none" stroke="#bc9dff" stroke-opacity=".30"/><path d="M615 43h78l12-16 23 32 22-27 10 11h311" fill="none" stroke="#bc9dff" stroke-width="2" class="wire" style="--speed:4s"/>
 </svg>
