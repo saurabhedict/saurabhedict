@@ -79,8 +79,8 @@ ${body}
   entries['tools-animated.svg']=panel(1120,183,tools.map(([label])=>label).join(', '),green,tiles);
   entries['copilot.svg']=panel(1120, 87, 'GitHub Copilot', purple, `  <g class="arrive"><text x="39" y="54" fill="${ink}" font-size="30" font-weight="700">GitHub Copilot</text><text x="291" y="53" fill="${muted}" font-size="21">Saurabh’s coding assistant</text></g>
   <path d="M615 43h78l12-16 23 32 22-27 10 11h311" fill="none" stroke="${purple}" stroke-opacity=".30"/><path d="M615 43h78l12-16 23 32 22-27 10 11h311" fill="none" stroke="${purple}" stroke-width="2" class="wire" style="--speed:4s"/>`);
-  entries['jarvis-link.svg']=panel(1120, 100, 'Talk to Jarvis, the interactive guide to my projects', cyan, `  <circle cx="60" cy="50" r="24" fill="#102d30" stroke="${cyan}" stroke-width="2" class="sweep"/><circle cx="60" cy="50" r="9" fill="${cyan}" class="light"/>
-  <g class="arrive"><text x="105" y="47" fill="${ink}" font-size="28" font-weight="700">Talk to Jarvis</text><text x="107" y="75" fill="${muted}" font-size="20">Ask about my public work, projects, and how to reach me.</text></g>
+  entries['jarvis-link.svg']=panel(1120, 100, 'Talk to Neon Relay, the interactive guide to my projects', cyan, `  <circle cx="60" cy="50" r="24" fill="#102d30" stroke="${cyan}" stroke-width="2" class="sweep"/><circle cx="60" cy="50" r="9" fill="${cyan}" class="light"/>
+  <g class="arrive"><text x="105" y="47" fill="${ink}" font-size="28" font-weight="700">Talk to Neon Relay</text><text x="107" y="75" fill="${muted}" font-size="20">Ask about my public work, projects, and how to reach me.</text></g>
   <path d="M1016 50h56m-13-12 13 12-13 12" fill="none" stroke="${cyan}" stroke-width="3" class="sweep"/>`);
 
   const series=[['Commits',activity.totalCommitContributions,green],['Pull requests',activity.totalPullRequestContributions,cyan],['Code reviews',activity.totalPullRequestReviewContributions,purple],['Issues',activity.totalIssueContributions,gold]];
