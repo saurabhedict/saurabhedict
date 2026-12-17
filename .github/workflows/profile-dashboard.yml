@@ -1,0 +1,44 @@
+name: Refresh profile dashboard
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+  push:
+    branches: [main]
+    paths:
+      - scripts/profile-dashboard.mjs
+      - .github/workflows/profile-dashboard.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profile-dashboard
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Check out profile repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Read GitHub data and render the dashboard
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/profile-dashboard.mjs
+      - name: Publish the changed dashboard files
+        run: |
+          git add generated/profile-dashboard.svg generated/repositories.svg generated/REPOSITORIES.md
+          if git diff --cached --quiet; then
+            echo 'Dashboard is current.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh profile dashboard data'
+          git pull --rebase origin main
+          git push origin HEAD:main
