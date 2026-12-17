@@ -55,7 +55,6 @@
 
 
 <p align="center"><img width="900" src="./generated/tools-animated.svg" alt="Animated tools panel with languages, web frameworks, AI tools, and deployment tools"></p>
-<p align="center"><img width="900" src="./generated/copilot.svg?v=personal" alt="GitHub Copilot, Saurabh’s coding assistant"></p>
 
 
 ## Contribution activity
