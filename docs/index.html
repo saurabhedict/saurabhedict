@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ask Jarvis about Saurabh Tiwari’s public projects, GitHub activity, and contact options.">
+<title>Jarvis • Saurabh Tiwari</title>
+<style>
+  :root{color-scheme:dark;--bg:#050907;--panel:#0b1510;--line:#284436;--ink:#edfff2;--muted:#a3bdaf;--green:#8bffa7;--cyan:#69e7ff;--violet:#bba0ff;font:16px/1.5 system-ui,sans-serif}
+  *{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 11% 21%,#102a1b 0,transparent 45%),radial-gradient(ellipse at 96% 72%,#1a1640 0,transparent 46%),var(--bg);color:var(--ink)}
+  a{color:var(--cyan);text-underline-offset:.2em} button,input{font:inherit} button{cursor:pointer} :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+  header,main,footer{width:min(1100px,calc(100% - 32px));margin:auto} header{padding:29px 0 18px} header a{color:var(--muted);text-decoration:none}
+  main{display:grid;grid-template-columns:minmax(245px,1fr) minmax(360px,1.85fr);gap:18px;align-items:start} .panel{border:1px solid var(--line);border-radius:23px;background:#0a1510eb;box-shadow:0 24px 88px #0008}
+  .intro{padding:30px;text-align:left} h1{margin:2px 0;font-size:clamp(2.5rem,7vw,4.6rem);line-height:1;letter-spacing:-.07em} h2{font-size:1.05rem;margin:0} p{margin:0 0 .85em} .muted{color:var(--muted)}
+  .orb{width:128px;height:128px;display:grid;place-items:center;margin:8px 0 27px;position:relative;border:1px solid #64ffac60;border-radius:50%;background:radial-gradient(circle,#234c3b,#071710 68%)}
+  .orb::before,.orb::after{content:"";position:absolute;inset:8px;border-radius:50%;border:2px solid transparent;border-top-color:var(--green);border-right-color:#69e7ff65;animation:orbit 5s linear infinite} .orb::after{inset:19px;animation-duration:8s;animation-direction:reverse;border-top-color:var(--violet)}
+  .core{width:39px;height:39px;border-radius:50%;background:#acffd2;box-shadow:0 0 36px #64ffab91;animation:breathe 2.8s ease-in-out infinite} .intro-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .chat{display:grid;grid-template-rows:auto minmax(220px,1fr) auto;min-height:565px;overflow:hidden} .chat-top{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px} .chat-top h2::before{content:"";display:inline-block;width:8px;height:8px;background:var(--green);border-radius:50%;margin-right:9px;animation:breathe 2.2s ease-in-out infinite}
+  .switch,.chip{color:var(--ink);background:#101f16;border:1px solid #325545;border-radius:10px;padding:7px 11px} .switch[aria-pressed="true"]{border-color:var(--green)} .switch[hidden]{display:none}
+  #messages{display:flex;flex-direction:column;gap:12px;padding:21px;height:340px;overflow:auto;scrollbar-color:#416d53 #0a1510} .bubble{max-width:90%;border:1px solid #2a4a36;border-radius:14px;padding:11px 14px;background:#11231a;animation:arrive .25s ease-out} .bubble.user{align-self:flex-end;background:#1a2341;border-color:#353c65} .bubble p{margin:0} .bubble ul{margin:.5em 0 0;padding-left:1.3em}
+  .entry{padding:15px 20px 20px;border-top:1px solid var(--line)} .suggestions{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px} .chip{font-size:.87rem} .chip:hover,.switch:hover{border-color:var(--cyan)} form{display:flex;gap:8px} input{color:var(--ink);background:#060e09;border:1px solid #355745;border-radius:10px;min-width:0;flex:1;padding:10px 12px}.send{background:var(--green);color:#06140a;font-weight:750;border:0;border-radius:10px;padding:10px 15px}.send:hover{background:#b2ffc5}
+  footer{color:var(--muted);font-size:.85rem;padding:17px 0 28px} @keyframes orbit{to{transform:rotate(360deg)}} @keyframes breathe{50%{opacity:.5;transform:scale(.90)}} @keyframes arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  @media(max-width:720px){main{grid-template-columns:1fr}.intro{padding:23px}.orb{position:absolute;right:0;top:0;width:72px;height:72px;margin:20px}.core{width:25px;height:25px}.intro{position:relative}.intro h1{padding-right:77px}.chat{min-height:510px}#messages{height:290px}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+<header><a href="https://github.com/saurabhedict">← Saurabh’s GitHub profile</a></header>
+<main>
+  <section class="panel intro" aria-labelledby="title">
+    <div class="orb" aria-hidden="true"><span class="core"></span></div>
+    <h1 id="title">Jarvis</h1>
+    <p>Ask about Saurabh’s public work, projects, and contact options.</p>
+    <p class="muted">I answer from a curated set of public project details.</p>
+    <nav class="intro-links" aria-label="Contact Saurabh">
+      <a href="mailto:saurabhedict@gmail.com">Gmail</a>
+      <a href="https://www.linkedin.com/in/saurabhedict/">LinkedIn</a>
+      <a href="https://t.me/saurabhedict">Telegram</a>
+    </nav>
+  </section>
+  <section class="panel chat" aria-labelledby="chat-title">
+    <div class="chat-top"><h2 id="chat-title">Chat with Jarvis</h2><button class="switch" id="voice" type="button" aria-pressed="false" hidden>Read replies aloud</button></div>
+    <div id="messages" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions"></div>
+    <div class="entry">
+      <div class="suggestions" aria-label="Suggested questions">
+        <button class="chip" type="button">What does Saurabh build?</button>
+        <button class="chip" type="button">Show his projects</button>
+        <button class="chip" type="button">How can I connect?</button>
+      </div>
+      <form id="chat-form">
+        <input id="question" name="question" aria-label="Ask Jarvis a question" placeholder="Ask about a project or how to get in touch" maxlength="300" autocomplete="off" required>
+        <button class="send" type="submit">Send</button>
+      </form>
+    </div>
+  </section>
+</main>
+<footer>Questions are answered in this browser. To reach Saurabh directly, use one of his contact links.</footer>
+<script>
+  const messages = document.querySelector('#messages');
+  const question = document.querySelector('#question');
+  const voice = document.querySelector('#voice');
+  const base = 'https://github.com/saurabhedict';
+  const contact = [['Gmail', 'mailto:saurabhedict@gmail.com'], ['LinkedIn', 'https://www.linkedin.com/in/saurabhedict/'], ['Telegram', 'https://t.me/saurabhedict']];
+  const projects = [
+    ['ADK Agent', base + '/adk-agent'],
+    ['DocEase', base + '/DocEase-Your-Complete-Full-Stack-Digital-Hospital-Ecosystem'],
+    ['Mock Test VM', base + '/Mock-Test-VM'],
+    ['DSA in Java', base + '/DSA-JAVA'],
+  ];
+  function addMessage(text, role, links = []) {
+    const bubble = document.createElement('article');
+    bubble.className = 'bubble ' + role;
+    bubble.setAttribute('aria-label', role === 'user' ? 'You' : 'Jarvis');
+    const line = document.createElement('p');
+    line.textContent = text;
+    bubble.append(line);
+    if (links.length) {
+      const list = document.createElement('ul');
+      for (const [label, url] of links) {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.textContent = label;
+        link.href = url;
+        item.append(link);
+        list.append(item);
+      }
+      bubble.append(list);
+    }
+    messages.append(bubble);
+    messages.scrollTop = messages.scrollHeight;
+    if (role === 'assistant' && voice.getAttribute('aria-pressed') === 'true') {
+      speechSynthesis.cancel();
+      const reply = new SpeechSynthesisUtterance(text);
+      reply.lang = 'en-IN';
+      speechSynthesis.speak(reply);
+    }
+  }
+  function answer(text) {
+    const q = text.toLowerCase();
+    if (/contact|connect|reach|linkedin|gmail|email|telegram|collaborat|hire|hiring/.test(q)) return ['You can contact Saurabh directly through any of these public channels.', contact];
+    if (/docease|hospital|appointments?|razorpay/.test(q)) return ['DocEase is a hospital appointment platform with patient, doctor, and admin views. It includes slot checks and Razorpay payment confirmation.', [projects[1]]];
+    if (/mock|vidyarthi|exam/.test(q)) return ['Mock Test VM is VidyarthiMitra’s free mock-test platform. Saurabh contributed backend APIs and exam interface improvements.', [projects[2]]];
+    if (/adk|mcp|diagrams?|capci/.test(q)) return ['ADK Agent uses Google ADK and MCP tools to generate architecture, sequence, and entity-relationship diagrams from prompts.', [projects[0]]];
+    if (/dsa|leetcode|algorithms?/.test(q)) return ['Saurabh keeps Java practice for data structures and algorithms in DSA-JAVA. He also shares his problem-solving activity on LeetCode.', [projects[3], ['LeetCode', 'https://leetcode.com/u/saurabhedict/']]];
+    if (/copilot/.test(q)) return ['GitHub Copilot is the coding assistant highlighted on Saurabh’s profile.', [['GitHub Copilot', 'https://github.com/features/copilot']]];
+    if (/repositories|repository|contributions?|commits?|github|followers/.test(q)) return ['The profile dashboard shows a contribution calendar, commit and follower counts, and an animated directory of public repositories.', [['GitHub profile', base], ['Public repository directory', base + '/saurabhedict/blob/main/generated/REPOSITORIES.md']]];
+    if (/projects?|portfolio|examples/.test(q)) return ['Here are four of Saurabh’s public projects. Ask me about any of them for more detail.', projects];
+    if (/what.*build|work|about|saurabh|build|skills|experience/.test(q)) return ['Saurabh is an engineering student in Mumbai. His public work covers backend APIs, data workflows, full-stack web apps, and AI tools.', [['See his GitHub profile', base]]];
+    if (/^(hi|hey|hello)/.test(q)) return ['Hi! Ask me about Saurabh’s projects, GitHub activity, or how to get in touch.'];
+    return ['I don’t have that information in my public project guide. Try asking about DocEase, ADK Agent, Mock Test VM, or how to connect with Saurabh.'];
+  }
+  function ask(text) {
+    const value = text.trim();
+    if (!value) return;
+    addMessage(value, 'user');
+    const [reply, links] = answer(value);
+    addMessage(reply, 'assistant', links);
+  }
+  if ('speechSynthesis' in window) {
+    voice.hidden = false;
+    voice.addEventListener('click', () => {
+      const enabled = voice.getAttribute('aria-pressed') !== 'true';
+      voice.setAttribute('aria-pressed', enabled);
+      if (!enabled) speechSynthesis.cancel();
+    });
+  }
+  document.querySelector('#chat-form').addEventListener('submit', event => {
+    event.preventDefault();
+    ask(question.value);
+    question.value = '';
+    question.focus();
+  });
+  document.querySelectorAll('.chip').forEach(button => button.addEventListener('click', () => ask(button.textContent)));
+  addMessage('Hey, I’m Jarvis. Ask me about Saurabh’s public work, or I can point you to the best place to contact him.', 'assistant');
+</script>
+</html>
