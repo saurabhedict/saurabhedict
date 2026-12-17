@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="148" viewBox="0 0 1120 148" role="img" aria-labelledby="title">
+  <title id="title">Python, Java, Node.js, React, Google ADK, and Docker</title>
+  <style>
+    .signal { animation: blink 3.8s ease-in-out var(--delay) infinite; }
+    .pulse { stroke-dasharray: 20 140; animation: queue 5s linear var(--delay) infinite; }
+    @keyframes blink { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+    @keyframes queue { to { stroke-dashoffset: -160; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect x="1" y="1" width="1118" height="146" rx="20" fill="#060907" stroke="#213a2e" stroke-width="2"/>
+  <g transform="translate(12 12)" style="--accent:#64eaff;--delay:0s">
+    <rect width="360" height="58" rx="13" fill="#0d1611" stroke="#253e32"/>
+    <rect x="17" y="18" width="22" height="22" rx="6" fill="var(--accent)" opacity=".15"/>
+    <circle cx="28" cy="29" r="4" fill="var(--accent)" class="signal"/>
+    <text x="55" y="36" fill="#e6f8ee" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Python</text>
+    <path d="M267 32h18l9-13 11 20 9-12 8 5h21" fill="none" stroke="var(--accent)" stroke-opacity=".24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M267 32h18l9-13 11 20 9-12 8 5h21" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pulse"/>
+  </g>
+  <g transform="translate(380 12)" style="--accent:#ffbd6a;--delay:-0.74s">
+    <rect width="360" height="58" rx="13" fill="#0d1611" stroke="#253e32"/>
+    <rect x="17" y="18" width="22" height="22" rx="6" fill="var(--accent)" opacity=".15"/>
+    <circle cx="28" cy="29" r="4" fill="var(--accent)" class="signal"/>
+    <text x="55" y="36" fill="#e6f8ee" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Java</text>
+    <path d="M267 32h18l9-13 11 20 9-12 8 5h21" fill="none" stroke="var(--accent)" stroke-opacity=".24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M267 32h18l9-13 11 20 9-12 8 5h21" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pulse"/>
+  </g>
+  <g transform="translate(748 12)" style="--accent:#8cff9f;--delay:-1.48s">
+    <rect width="360" height="58" rx="13" fill="#0d1611" stroke="#253e32"/>
+    <rect x="17" y="18" width="22" height="22" rx="6" fill="var(--accent)" opacity=".15"/>
+    <circle cx="28" cy="29" r="4" fill="var(--accent)" class="signal"/>
+    <text x="55" y="36" fill="#e6f8ee" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Node.js</text>
+    <path d="M267 32h18l9-13 11 20 9-12 8 5h21" fill="none" stroke="var(--accent)" stroke-opacity=".24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M267 32h18l9-13 11 20 9-12 8 5h21" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pulse"/>
+  </g>
+  <g transform="translate(12 80)" style="--accent:#61dafb;--delay:-2.2199999999999998s">
+    <rect width="360" height="58" rx="13" fill="#0d1611" stroke="#253e32"/>
+    <rect x="17" y="18" width="22" height="22" rx="6" fill="var(--accent)" opacity=".15"/>
+    <circle cx="28" cy="29" r="4" fill="var(--accent)" class="signal"/>
+    <text x="55" y="36" fill="#e6f8ee" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">React</text>
+    <path d="M267 32h18l9-13 11 20 9-12 8 5h21" fill="none" stroke="var(--accent)" stroke-opacity=".24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M267 32h18l9-13 11 20 9-12 8 5h21" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pulse"/>
+  </g>
+  <g transform="translate(380 80)" style="--accent:#bb9dff;--delay:-2.96s">
+    <rect width="360" height="58" rx="13" fill="#0d1611" stroke="#253e32"/>
+    <rect x="17" y="18" width="22" height="22" rx="6" fill="var(--accent)" opacity=".15"/>
+    <circle cx="28" cy="29" r="4" fill="var(--accent)" class="signal"/>
+    <text x="55" y="36" fill="#e6f8ee" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Google ADK</text>
+    <path d="M267 32h18l9-13 11 20 9-12 8 5h21" fill="none" stroke="var(--accent)" stroke-opacity=".24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M267 32h18l9-13 11 20 9-12 8 5h21" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pulse"/>
+  </g>
+  <g transform="translate(748 80)" style="--accent:#72a7ff;--delay:-3.7s">
+    <rect width="360" height="58" rx="13" fill="#0d1611" stroke="#253e32"/>
+    <rect x="17" y="18" width="22" height="22" rx="6" fill="var(--accent)" opacity=".15"/>
+    <circle cx="28" cy="29" r="4" fill="var(--accent)" class="signal"/>
+    <text x="55" y="36" fill="#e6f8ee" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Docker</text>
+    <path d="M267 32h18l9-13 11 20 9-12 8 5h21" fill="none" stroke="var(--accent)" stroke-opacity=".24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M267 32h18l9-13 11 20 9-12 8 5h21" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pulse"/>
+  </g>
+</svg>
