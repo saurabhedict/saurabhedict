@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: neon-relay
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    rootDir: neon-relay
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeployTrigger: off
