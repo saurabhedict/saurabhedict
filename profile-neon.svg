@@ -46,7 +46,7 @@
     <circle cx="77" cy="30" r="5" fill="#8bffa7" class="led led3"/>
     <text x="100" y="35" fill="#9bb9ae" font-family="Consolas, monospace" font-size="15">saurabhedict</text>
     <g font-family="Arial, Helvetica, sans-serif">
-      <text x="59" y="141" fill="#a3ffb8" font-size="23" font-weight="600" letter-spacing="2.6">SOFTWARE DEVELOPMENT</text>
+      <text x="59" y="141" fill="#a3ffb8" font-size="23" font-weight="600" letter-spacing="2.6">Software Engineer</text>
       <text x="55" y="211" fill="#e7fff0" font-weight="800" font-size="59" letter-spacing="-1.8">Saurabh Tiwari</text>
       <text x="59" y="255" fill="#abdbca" font-size="25">Backend, full-stack, and AI agents</text>
     </g>
