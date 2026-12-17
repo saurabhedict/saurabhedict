@@ -5,12 +5,16 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { answerGuest } from './guest.mjs';
 
 const owner = 'saurabhedict';
 const publicSite = `https://${owner}.github.io/${owner}/`;
 const sessionCookie = '__Host-relay-session';
+const guestCookie = '__Host-relay-guest';
 const stateCookie = '__Host-relay-state';
 const sessionAge = 3600;
+const guestAge = 1800;
+const guestDailyLimit = 40;
 const stateAge = 300;
 const random = () => randomBytes(32).toString('base64url');
 const cookie = (name, value, age) => `${name}=${value}; Path=/; Max-Age=${age}; HttpOnly; Secure; SameSite=Lax`;
@@ -67,9 +71,9 @@ async function profileData(request, token) {
       }
       return repos;
     })(),
-    request(`${api}/graphql`, {
+    token ? request(`${api}/graphql`, {
       token, method: 'POST', body: JSON.stringify({ query: graph, variables: { login: owner } }),
-    }),
+    }) : Promise.resolve(null),
     request(`${api}/repos/${owner}/${owner}/readme`, { accept: 'application/vnd.github.raw+json', raw: true }),
   ]);
   const user = userResult.value;
@@ -148,11 +152,20 @@ export function makeServer({ env = process.env, fetcher = fetch, answer = answer
   const configuredUrl = env.NEON_RELAY_ORIGIN || env.RENDER_EXTERNAL_URL;
   const origin = configuredUrl ? new URL(configuredUrl).origin : '';
   const configured = Boolean(clientId && clientSecret && origin.startsWith('https://'));
+  const guestKey = env.OPENROUTER_API_KEY;
+  const guestConfigured = Boolean(guestKey && origin.startsWith('https://'));
   const callback = `${origin}/auth/callback`;
   const states = new Map();
   const sessions = new Map();
+  const guests = new Map();
   let answering = false;
   let lastQuestion = 0;
+  let guestInFlight = 0;
+  let guestDay = '';
+  let guestUsed = 0;
+  let publicData;
+  let publicDataExpires = 0;
+  let loadingPublicData;
 
   async function github(url, { token, method = 'GET', body, accept = 'application/json', raw = false } = {}) {
     const headers = { Accept: accept, 'User-Agent': 'Neon-Relay' };
@@ -164,7 +177,7 @@ export function makeServer({ env = process.env, fetcher = fetch, answer = answer
   }
 
   const clean = setInterval(() => {
-    for (const records of [states, sessions]) {
+    for (const records of [states, sessions, guests]) {
       for (const [key, record] of records) if (record.expires <= Date.now()) records.delete(key);
     }
   }, 60000).unref();
@@ -180,8 +193,19 @@ export function makeServer({ env = process.env, fetcher = fetch, answer = answer
     try {
       const url = new URL(req.url, 'http://localhost');
       const route = `${req.method} ${url.pathname}`;
-      if (route === 'GET /healthz') return json(res, 200, { configured });
-      if (route === 'GET /') return showPage(res, { configured, signedIn: Boolean(session), messages: session?.history ?? [] });
+      if (route === 'GET /healthz') return json(res, 200, { configured, guestConfigured });
+      if (route === 'GET /owner') return showPage(res, { configured, signedIn: Boolean(session), messages: session?.history ?? [] });
+      if (route === 'GET /') {
+        let guest = guests.get(cookies[guestCookie]);
+        if (guestConfigured && (!guest || guest.expires <= Date.now())) {
+          const key = random();
+          guest = { expires: Date.now() + guestAge * 1000, history: [], used: 0, busy: false };
+          if (guests.size >= 256) guests.delete(guests.keys().next().value);
+          guests.set(key, guest);
+          res.setHeader('Set-Cookie', cookie(guestCookie, key, guestAge));
+        }
+        return showPage(res, { guestMode: true, configured: guestConfigured, signedIn: guestConfigured, messages: guest?.history ?? [] });
+      }
       if (route === 'GET /auth/login') {
         if (!configured) return json(res, 503, { error: 'GitHub sign-in needs configuration.' });
         states.delete(cookies[stateCookie]);
@@ -218,26 +242,52 @@ export function makeServer({ env = process.env, fetcher = fetch, answer = answer
         const tokenAge = Number(tokenResult.expires_in) || sessionAge;
         const age = Math.min(tokenAge, sessionAge);
         sessions.set(newKey, { token, expires: Date.now() + age * 1000, history: [] });
-        return redirect(res, '/', [cookie(stateCookie, '', 0), cookie(sessionCookie, newKey, age)]);
+        return redirect(res, '/owner', [cookie(stateCookie, '', 0), cookie(sessionCookie, newKey, age)]);
       }
-      if (route === 'POST /chat' || route === 'POST /auth/logout') {
-        if (!session) return json(res, 401, { error: 'Sign in to use Neon Relay.' });
+      if (route === 'POST /chat' || route === 'POST /guest/chat' || route === 'POST /auth/logout') {
+        const guestMode = route === 'POST /guest/chat';
+        const chatSessions = guestMode ? guests : sessions;
+        const chatKey = guestMode ? cookies[guestCookie] : key;
+        const chat = guestMode ? guests.get(chatKey) : session;
         if (req.headers.origin !== origin) return json(res, 403, { error: 'Open Neon Relay to continue.' });
+        if (guestMode && !guestConfigured) return json(res, 503, { error: 'Guest chat is unavailable. Open the public profile guide for details about Saurabh.' });
+        if (!chat || chat.expires <= Date.now()) {
+          return json(res, 401, { error: guestMode ? 'Refresh the page to start a new guest session.' : 'Sign in to use Neon Relay.' });
+        }
         if (route === 'POST /auth/logout') {
           sessions.delete(key);
-          return redirect(res, '/', cookie(sessionCookie, '', 0));
+          return redirect(res, '/owner', cookie(sessionCookie, '', 0));
         }
-        if (answering || Date.now() - lastQuestion < 2500) return json(res, 429, { error: 'Wait a moment before sending another question.' });
-        answering = true;
+        if (guestMode) {
+          const today = new Date().toISOString().slice(0, 10);
+          if (guestDay !== today) {
+            guestDay = today;
+            guestUsed = 0;
+          }
+          if (guestUsed + guestInFlight >= guestDailyLimit || chat.used >= 6) {
+            return json(res, 429, { error: 'The free guest chat limit has been reached. You can still open the public profile guide.' });
+          }
+          if (chat.busy || guestInFlight >= 2) return json(res, 429, { error: 'Guest chat is busy. Try again in a moment.' });
+          chat.busy = true;
+          guestInFlight += 1;
+        } else {
+          if (answering || Date.now() - lastQuestion < 2500) return json(res, 429, { error: 'Wait a moment before sending another question.' });
+          answering = true;
+        }
         const connection = new AbortController();
         res.once('close', () => { if (!res.writableEnded) connection.abort(); });
         const stream = /\bapplication\/x-ndjson\b/i.test(req.headers.accept ?? '');
-        const active = () => !connection.signal.aborted && sessions.get(key) === session && session.expires > Date.now();
+        const active = () => !connection.signal.aborted && chatSessions.get(chatKey) === chat && chat.expires > Date.now();
         const push = event => { if (!res.destroyed) res.write(JSON.stringify(event) + '\n'); };
         try {
           const question = await getQuestion(req);
           if (!question) return json(res, 400, { error: 'Send a question of up to 1,200 characters.' });
-          lastQuestion = Date.now();
+          if (guestMode) {
+            chat.used += 1;
+            guestUsed += 1;
+          } else {
+            lastQuestion = Date.now();
+          }
           if (stream) {
             res.writeHead(200, {
               'Content-Type': 'application/x-ndjson; charset=utf-8',
@@ -246,10 +296,6 @@ export function makeServer({ env = process.env, fetcher = fetch, answer = answer
             });
             push({ type: 'ready' });
           }
-          if (!session.data || Date.now() - session.dataAt >= 120000) {
-            session.data = await profileData(github, session.token);
-            session.dataAt = Date.now();
-          }
           let emitted = 0;
           const onDelta = delta => {
             if (!stream || !active() || !delta || emitted >= replyLimit) return;
@@ -257,27 +303,50 @@ export function makeServer({ env = process.env, fetcher = fetch, answer = answer
             emitted += text.length;
             push({ type: 'delta', text });
           };
-          const reply = await answer({ question, token: session.token, history: session.history, data: session.data, onDelta, signal: connection.signal });
+          const options = { question, history: chat.history, onDelta, signal: connection.signal };
+          let reply;
+          if (guestMode) {
+            if (Date.now() >= publicDataExpires) {
+              loadingPublicData ??= profileData(github).then(data => {
+                publicData = data;
+                publicDataExpires = Date.now() + (data.profile ? 300000 : 30000);
+              }).finally(() => { loadingPublicData = null; });
+              await loadingPublicData;
+            }
+            connection.signal.throwIfAborted();
+            reply = await answerGuest({ ...options, key: guestKey, fetcher, data: publicData });
+          } else {
+            if (!chat.data || Date.now() - chat.dataAt >= 120000) {
+              chat.data = await profileData(github, chat.token);
+              chat.dataAt = Date.now();
+            }
+            reply = await answer({ ...options, token: chat.token, data: chat.data });
+          }
           if (!active()) {
             if (!stream) return json(res, 401, { error: 'Your sign-in ended.' });
             push({ type: 'error', message: 'Your sign-in ended. Reopen Neon Relay to sign in again.' });
             return res.end();
           }
-          session.history = [...session.history.slice(-3), { question, reply }];
+          chat.history = [...chat.history.slice(guestMode ? -1 : -3), { question, reply }];
           if (stream) {
             push({ type: 'done', text: reply });
             return res.end();
           }
           return json(res, 200, { reply });
         } catch {
-          const message = 'Copilot could not finish the reply. Try again in a moment.';
+          const message = guestMode ? 'Guest chat could not finish the reply. Try again in a moment.' : 'Copilot could not finish the reply. Try again in a moment.';
           if (res.headersSent) {
             push({ type: 'error', message });
             return res.end();
           }
           return json(res, 502, { error: message });
         } finally {
-          answering = false;
+          if (guestMode) {
+            chat.busy = false;
+            guestInFlight -= 1;
+          } else {
+            answering = false;
+          }
         }
       }
       return json(res, 404, { error: 'Page not found.' });
@@ -291,10 +360,13 @@ export function makeServer({ env = process.env, fetcher = fetch, answer = answer
 
 const escape = value => value.replace(/[&<>]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[character]));
 
-function showPage(res, { configured, signedIn, messages }) {
+function showPage(res, { configured, signedIn, messages, guestMode = false }) {
   const nonce = random();
-  const header = signedIn ? '<form method="post" action="/auth/logout"><button class="quiet">Sign out</button></form>' : '';
-  const welcome = '<article class="message message--relay message--welcome" aria-label="Neon Relay"><div class="bubble">What would you like to know about your GitHub profile?</div></article>';
+  const header = guestMode ? '<a class="button quiet" href="/owner">Owner sign-in</a>' :
+    '<nav class="modes" aria-label="Chat modes"><a class="button quiet" href="/">Guest chat</a>' +
+    (signedIn ? '<form method="post" action="/auth/logout"><button class="quiet">Sign out</button></form>' : '') + '</nav>';
+  const greeting = guestMode ? 'What would you like to know about Saurabh’s public GitHub profile?' : 'What would you like to know about your GitHub profile?';
+  const welcome = `<article class="message message--relay message--welcome" aria-label="Neon Relay"><div class="bubble">${greeting}</div></article>`;
   const thread = messages.map(({ question, reply }) =>
     `<article class="message message--you" aria-label="You"><div class="bubble">${escape(question)}</div></article>
      <article class="message message--relay" aria-label="Neon Relay"><div class="bubble">${escape(reply)}</div></article>`).join('');
@@ -305,16 +377,18 @@ function showPage(res, { configured, signedIn, messages }) {
       </div>
       <button id="jump" class="jump" type="button" hidden><span aria-hidden="true">↓</span> Jump to latest</button>
     </section>
-    <form id="ask" class="composer">
+    <form id="ask" class="composer" data-endpoint="${guestMode ? '/guest/chat' : '/chat'}">
       <div class="composer-inner">
         <label for="question" class="sr-only">Message Neon Relay</label>
         <textarea id="question" rows="1" maxlength="1200" required placeholder="Message Neon Relay"></textarea>
         <button class="send" type="submit">Send</button>
       </div>
+      ${guestMode ? '<p class="guest-note">Guest messages are processed by OpenRouter. Ask about public work and projects.</p>' : ''}
       <span id="chat-status" class="sr-only" role="status"></span>
     </form>` : `
-    <section class="login" aria-labelledby="login-heading"><h2 id="login-heading">Your private GitHub chat</h2>
-      ${configured ? '<p>Sign in as Saurabh to ask Copilot about your GitHub activity and repositories.</p><a class="button" href="/auth/login">Sign in with GitHub</a>'
+    <section class="login" aria-labelledby="login-heading"><h2 id="login-heading">${guestMode ? 'Guest chat is getting ready' : 'Your private GitHub chat'}</h2>
+      ${guestMode ? `<p>Explore Saurabh’s public projects in the meantime.</p><a class="button" href="${publicSite}">Public profile guide</a>` :
+      configured ? '<p>Sign in as Saurabh to ask Copilot about your GitHub activity and repositories.</p><a class="button" href="/auth/login">Sign in with GitHub</a>'
         : '<p>GitHub sign-in is waiting for the OAuth app settings.</p>'}
     </section>`;
   res.setHeader('Content-Security-Policy', `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'nonce-${nonce}'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`);
