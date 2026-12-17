@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://github.com/saurabhedict/saurabhedict/blob/main/Midnight%20sapphire%20data%20flow.png?raw=true" alt="Blue and teal circuitry connecting three modules" width="900">
+</p>
+
 <h1 align="center">Saurabh Tiwari</h1>
 <p align="center"><strong>Backend development · Full-stack apps · AI agents</strong></p>
 <p align="center"><a href="https://www.linkedin.com/in/saurabhedict/">LinkedIn</a> &nbsp;·&nbsp; <a href="https://leetcode.com/u/saurabhedict/">LeetCode</a></p>
