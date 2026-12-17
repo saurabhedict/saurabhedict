@@ -61,7 +61,7 @@ ${body}
     ['adk','ADK Agent', ['Architecture, sequence, and ER diagrams', 'generated from prompts with MCP tools.'], 'Python  ·  Google ADK  ·  MCP', green],
     ['docease','DocEase', ['Hospital appointment booking with role-based', 'views, slot checks, and payment confirmation.'], 'React  ·  Node.js  ·  MongoDB', cyan],
     ['mock-test','Mock Test VM', ['Backend APIs and exam interface updates', 'for VidyarthiMitra’s free mock-test platform.'], 'TypeScript  ·  Express  ·  MongoDB', purple],
-    ['java','DSA in Java', ['Java practice for data structures', 'and algorithms.'], 'Java  ·  Data structures  ·  Algorithms', gold],
+    ['cold-chain','Cold-Chain Logistics', ['AI assistant for querying logistics data', 'and checking shipment weather.'], 'Python  ·  LangGraph  ·  SQL Server', gold],
   ];
   for (const [i, [id, name, lines, stack, color]] of projects.entries()) {
     entries[`project-${id}.svg`] = panel(548, 172, `${name}. ${lines.join(' ')}`, color, `  <path d="M22 24h37m-37 1v24m504 97h-37m37-1v-24" fill="none" stroke="${color}" stroke-width="2" class="sweep" style="--delay:${i * -.8}s"/>
@@ -77,7 +77,7 @@ ${body}
     <path d="M${x+197} ${y+25}h12l7-8 7 16 8-12 6 4h12" fill="none" stroke="${color}" stroke-width="2" class="sweep" style="--delay:${-i*.55}s"/>
   </g>`;}).join('\n');
   entries['tools-animated.svg']=panel(1120,183,tools.map(([label])=>label).join(', '),green,tiles);
-  entries['copilot.svg']=panel(1120, 87, 'GitHub Copilot', purple, `  <g class="arrive"><text x="39" y="54" fill="${ink}" font-size="30" font-weight="700">GitHub Copilot</text><text x="291" y="53" fill="${muted}" font-size="21">AI coding assistant</text></g>
+  entries['copilot.svg']=panel(1120, 87, 'GitHub Copilot', purple, `  <g class="arrive"><text x="39" y="54" fill="${ink}" font-size="30" font-weight="700">GitHub Copilot</text><text x="291" y="53" fill="${muted}" font-size="21">Saurabh’s coding assistant</text></g>
   <path d="M615 43h78l12-16 23 32 22-27 10 11h311" fill="none" stroke="${purple}" stroke-opacity=".30"/><path d="M615 43h78l12-16 23 32 22-27 10 11h311" fill="none" stroke="${purple}" stroke-width="2" class="wire" style="--speed:4s"/>`);
   entries['jarvis-link.svg']=panel(1120, 100, 'Talk to Jarvis, the interactive guide to my projects', cyan, `  <circle cx="60" cy="50" r="24" fill="#102d30" stroke="${cyan}" stroke-width="2" class="sweep"/><circle cx="60" cy="50" r="9" fill="${cyan}" class="light"/>
   <g class="arrive"><text x="105" y="47" fill="${ink}" font-size="28" font-weight="700">Talk to Jarvis</text><text x="107" y="75" fill="${muted}" font-size="20">Ask about my public work, projects, and how to reach me.</text></g>
