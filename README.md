@@ -1,9 +1,10 @@
 <h1 align="center">
-  <img src="./profile-neon.svg?v=aed9e4f" width="900" alt="Saurabh Tiwari, Software Engineer building backend systems, full-stack apps, and AI agents">
+  <img src="./generated/profile-dashboard.svg" width="900" alt="Welcome to Saurabh Tiwari’s GitHub. Software Engineer. Animated profile statistics and contribution activity.">
 </h1>
 
 <p align="center">
   <a href="#selected-projects"><strong>Projects</strong></a> &nbsp;◇&nbsp;
+  <a href="./generated/REPOSITORIES.md"><strong>All public repositories</strong></a> &nbsp;◇&nbsp;
   <a href="https://www.linkedin.com/in/saurabhedict/"><strong>LinkedIn</strong></a> &nbsp;◇&nbsp;
   <a href="https://leetcode.com/u/saurabhedict/"><strong>LeetCode</strong></a>
 </p>
@@ -38,6 +39,16 @@ I'm an engineering student in Mumbai. I build web apps and APIs, experiment with
     </td>
   </tr>
 </table>
+
+## Repository directory
+
+<details>
+  <summary>Expand the animated inventory of public repositories</summary>
+  <br>
+  <img src="./generated/repositories.svg" width="900" alt="Animated public repository inventory with languages, stars, forks, open items, and last push dates">
+</details>
+
+[Open the full repository directory](./generated/REPOSITORIES.md) for descriptions and links to each repository.
 
 ## Tools I use
 
