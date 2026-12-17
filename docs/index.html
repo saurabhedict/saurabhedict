@@ -2,8 +2,8 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Ask Jarvis about Saurabh Tiwari’s public projects, GitHub activity, and contact options.">
-<title>Jarvis • Saurabh Tiwari</title>
+<meta name="description" content="Ask Neon Relay about Saurabh Tiwari’s public projects, GitHub activity, and contact options.">
+<title>Neon Relay • Saurabh Tiwari</title>
 <style>
   :root{color-scheme:dark;--bg:#050907;--panel:#0b1510;--line:#284436;--ink:#edfff2;--muted:#a3bdaf;--green:#8bffa7;--cyan:#69e7ff;--violet:#bba0ff;font:16px/1.5 system-ui,sans-serif}
   *{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 11% 21%,#102a1b 0,transparent 45%),radial-gradient(ellipse at 96% 72%,#1a1640 0,transparent 46%),var(--bg);color:var(--ink)}
@@ -26,7 +26,7 @@
 <main>
   <section class="panel intro" aria-labelledby="title">
     <div class="orb" aria-hidden="true"><span class="core"></span></div>
-    <h1 id="title">Jarvis</h1>
+    <h1 id="title">Neon Relay</h1>
     <p>Ask about Saurabh’s public work, projects, and contact options.</p>
     <p class="muted">I answer from a curated set of public project details.</p>
     <nav class="intro-links" aria-label="Contact Saurabh">
@@ -36,7 +36,7 @@
     </nav>
   </section>
   <section class="panel chat" aria-labelledby="chat-title">
-    <div class="chat-top"><h2 id="chat-title">Chat with Jarvis</h2><button class="switch" id="voice" type="button" aria-pressed="false" hidden>Read replies aloud</button></div>
+    <div class="chat-top"><h2 id="chat-title">Chat with Neon Relay</h2><button class="switch" id="voice" type="button" aria-pressed="false" hidden>Read replies aloud</button></div>
     <div id="messages" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions"></div>
     <div class="entry">
       <div class="suggestions" aria-label="Suggested questions">
@@ -45,7 +45,7 @@
         <button class="chip" type="button">How can I connect?</button>
       </div>
       <form id="chat-form">
-        <input id="question" name="question" aria-label="Ask Jarvis a question" placeholder="Ask about a project or how to get in touch" maxlength="300" autocomplete="off" required>
+        <input id="question" name="question" aria-label="Ask Neon Relay a question" placeholder="Ask about a project or how to get in touch" maxlength="300" autocomplete="off" required>
         <button class="send" type="submit">Send</button>
       </form>
     </div>
@@ -67,7 +67,7 @@
   function addMessage(text, role, links = []) {
     const bubble = document.createElement('article');
     bubble.className = 'bubble ' + role;
-    bubble.setAttribute('aria-label', role === 'user' ? 'You' : 'Jarvis');
+    bubble.setAttribute('aria-label', role === 'user' ? 'You' : 'Neon Relay');
     const line = document.createElement('p');
     line.textContent = text;
     bubble.append(line);
@@ -128,6 +128,6 @@
     question.focus();
   });
   document.querySelectorAll('.chip').forEach(button => button.addEventListener('click', () => ask(button.textContent)));
-  addMessage('Hey, I’m Jarvis. Ask me about Saurabh’s public work, or I can point you to the best place to contact him.', 'assistant');
+  addMessage('Hey, I’m Neon Relay. Ask me about Saurabh’s public work, or I can point you to the best place to contact him.', 'assistant');
 </script>
 </html>
