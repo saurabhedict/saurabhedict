@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="100" viewBox="0 0 1120 100" role="img" aria-labelledby="title">
-  <title id="title">Talk to Jarvis, the interactive guide to my projects</title>
+  <title id="title">Talk to Neon Relay, the interactive guide to my projects</title>
   <defs>
     <linearGradient id="surface" x2="1" y2="1"><stop stop-color="#050907"/><stop offset="1" stop-color="#102218"/></linearGradient>
     <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><path d="M21 0H0V21" fill="none" stroke="#65e5ff" stroke-opacity=".075"/></pattern>
@@ -21,6 +21,6 @@
   <rect x="1" y="1" width="1118" height="98" rx="17" fill="url(#surface)" stroke="#65e5ff" stroke-opacity=".40" stroke-width="2"/>
   <rect x="2" y="2" width="1116" height="96" rx="16" fill="url(#grid)"/>
   <circle cx="60" cy="50" r="24" fill="#102d30" stroke="#65e5ff" stroke-width="2" class="sweep"/><circle cx="60" cy="50" r="9" fill="#65e5ff" class="light"/>
-  <g class="arrive"><text x="105" y="47" fill="#ebfff3" font-size="28" font-weight="700">Talk to Jarvis</text><text x="107" y="75" fill="#accaBC" font-size="20">Ask about my public work, projects, and how to reach me.</text></g>
+  <g class="arrive"><text x="105" y="47" fill="#ebfff3" font-size="28" font-weight="700">Talk to Neon Relay</text><text x="107" y="75" fill="#accaBC" font-size="20">Ask about my public work, projects, and how to reach me.</text></g>
   <path d="M1016 50h56m-13-12 13 12-13 12" fill="none" stroke="#65e5ff" stroke-width="3" class="sweep"/>
 </svg>
