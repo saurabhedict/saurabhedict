@@ -35,7 +35,7 @@
 </p>
 <p align="center">
   <a href="https://github.com/saurabhedict/Mock-Test-VM"><img width="410" src="./generated/project-mock-test.svg" alt="Mock Test VM — backend and interface work for VidyarthiMitra’s free mock-test platform"></a>
-  <a href="https://github.com/saurabhedict/DSA-JAVA"><img width="410" src="./generated/project-java.svg" alt="DSA in Java — data structures and algorithms practice"></a>
+  <a href="https://github.com/saurabhedict/Cold-Chain-Logistics"><img width="410" src="./generated/project-cold-chain.svg" alt="Cold-Chain Logistics — AI assistant for querying logistics data and checking shipment weather"></a>
 </p>
 
 
@@ -55,7 +55,7 @@
 
 
 <p align="center"><img width="900" src="./generated/tools-animated.svg" alt="Animated tools panel with languages, web frameworks, AI tools, and deployment tools"></p>
-<p align="center"><img width="900" src="./generated/copilot.svg" alt="GitHub Copilot, Saurabh’s coding assistant"></p>
+<p align="center"><img width="900" src="./generated/copilot.svg?v=personal" alt="GitHub Copilot, Saurabh’s coding assistant"></p>
 
 
 ## Contribution activity
