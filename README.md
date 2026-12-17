@@ -23,7 +23,7 @@
 </p>
 
 
-<p align="center"><a href="https://saurabhedict.github.io/saurabhedict/"><img width="900" src="./generated/jarvis-link.svg" alt="Talk to Jarvis, an interactive guide to Saurabh’s public work and contact options"></a></p>
+<p align="center"><a href="https://saurabhedict.github.io/saurabhedict/"><img width="900" src="./generated/jarvis-link.svg?v=neon-relay" alt="Talk to Neon Relay, an interactive guide to Saurabh’s public work and contact options"></a></p>
 
 
 ## Selected projects
