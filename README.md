@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="./profile-neon.svg" width="900" alt="Saurabh Tiwari, software developer building backend systems, full-stack apps, and AI agents">
+  <img src="./profile-neon.svg?v=aed9e4f" width="900" alt="Saurabh Tiwari, Software Engineer building backend systems, full-stack apps, and AI agents">
 </h1>
 
 <p align="center">
