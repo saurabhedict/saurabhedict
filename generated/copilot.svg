@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="87" viewBox="0 0 1120 87" role="img" aria-labelledby="title">
+  <title id="title">GitHub Copilot</title>
+  <defs>
+    <linearGradient id="surface" x2="1" y2="1"><stop stop-color="#050907"/><stop offset="1" stop-color="#102218"/></linearGradient>
+    <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><path d="M21 0H0V21" fill="none" stroke="#bc9dff" stroke-opacity=".075"/></pattern>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; }
+      .arrive { animation: arrive .62s cubic-bezier(.18,.78,.22,1) var(--delay,.04s) both; }
+      .wire { stroke-dasharray: 17 222; animation: wire var(--speed,5s) linear infinite; }
+      .light { animation: light 2.8s ease-in-out var(--delay,0s) infinite; }
+      .meter { transform-box:fill-box; transform-origin:left center; animation: grow 1.45s ease-out var(--delay,.05s) both; }
+      .sweep { animation: sweep 5.5s ease-in-out var(--delay,0s) infinite; }
+      @keyframes arrive { from { opacity:0;transform:translateY(7px); } to { opacity:1;transform:translateY(0); } }
+      @keyframes wire { to { stroke-dashoffset:-239; } }
+      @keyframes light { 0%,100% { opacity:.38; } 50% { opacity:1; } }
+      @keyframes grow { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+      @keyframes sweep { 0%,100% { stroke-opacity:.15; } 50% { stroke-opacity:.8; } }
+      @media(prefers-reduced-motion:reduce) { * { animation:none !important; } }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1118" height="85" rx="17" fill="url(#surface)" stroke="#bc9dff" stroke-opacity=".40" stroke-width="2"/>
+  <rect x="2" y="2" width="1116" height="83" rx="16" fill="url(#grid)"/>
+  <g class="arrive"><text x="39" y="54" fill="#ebfff3" font-size="30" font-weight="700">GitHub Copilot</text><text x="291" y="53" fill="#accaBC" font-size="21">AI coding assistant</text></g>
+  <path d="M615 43h78l12-16 23 32 22-27 10 11h311" fill="none" stroke="#bc9dff" stroke-opacity=".30"/><path d="M615 43h78l12-16 23 32 22-27 10 11h311" fill="none" stroke="#bc9dff" stroke-width="2" class="wire" style="--speed:4s"/>
+</svg>

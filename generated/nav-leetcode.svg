@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="61" viewBox="0 0 350 61" role="img" aria-labelledby="title">
+  <title id="title">LeetCode</title>
+  <defs>
+    <linearGradient id="surface" x2="1" y2="1"><stop stop-color="#050907"/><stop offset="1" stop-color="#102218"/></linearGradient>
+    <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><path d="M21 0H0V21" fill="none" stroke="#ffc872" stroke-opacity=".075"/></pattern>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; }
+      .arrive { animation: arrive .62s cubic-bezier(.18,.78,.22,1) var(--delay,.04s) both; }
+      .wire { stroke-dasharray: 17 222; animation: wire var(--speed,5s) linear infinite; }
+      .light { animation: light 2.8s ease-in-out var(--delay,0s) infinite; }
+      .meter { transform-box:fill-box; transform-origin:left center; animation: grow 1.45s ease-out var(--delay,.05s) both; }
+      .sweep { animation: sweep 5.5s ease-in-out var(--delay,0s) infinite; }
+      @keyframes arrive { from { opacity:0;transform:translateY(7px); } to { opacity:1;transform:translateY(0); } }
+      @keyframes wire { to { stroke-dashoffset:-239; } }
+      @keyframes light { 0%,100% { opacity:.38; } 50% { opacity:1; } }
+      @keyframes grow { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+      @keyframes sweep { 0%,100% { stroke-opacity:.15; } 50% { stroke-opacity:.8; } }
+      @media(prefers-reduced-motion:reduce) { * { animation:none !important; } }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="348" height="59" rx="17" fill="url(#surface)" stroke="#ffc872" stroke-opacity=".40" stroke-width="2"/>
+  <rect x="2" y="2" width="346" height="57" rx="16" fill="url(#grid)"/>
+  <circle cx="33" cy="30" r="5" fill="#ffc872" class="light"/>
+  <text x="52" y="38" fill="#ebfff3" font-size="23" font-weight="700">LeetCode</text>
+  <path d="M282 31h40m-8-8 8 8-8 8" fill="none" stroke="#ffc872" stroke-width="2" class="sweep"/>
+</svg>

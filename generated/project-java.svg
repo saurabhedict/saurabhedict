@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="548" height="172" viewBox="0 0 548 172" role="img" aria-labelledby="title">
+  <title id="title">DSA in Java. Java practice for data structures and algorithms.</title>
+  <defs>
+    <linearGradient id="surface" x2="1" y2="1"><stop stop-color="#050907"/><stop offset="1" stop-color="#102218"/></linearGradient>
+    <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><path d="M21 0H0V21" fill="none" stroke="#ffc872" stroke-opacity=".075"/></pattern>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; }
+      .arrive { animation: arrive .62s cubic-bezier(.18,.78,.22,1) var(--delay,.04s) both; }
+      .wire { stroke-dasharray: 17 222; animation: wire var(--speed,5s) linear infinite; }
+      .light { animation: light 2.8s ease-in-out var(--delay,0s) infinite; }
+      .meter { transform-box:fill-box; transform-origin:left center; animation: grow 1.45s ease-out var(--delay,.05s) both; }
+      .sweep { animation: sweep 5.5s ease-in-out var(--delay,0s) infinite; }
+      @keyframes arrive { from { opacity:0;transform:translateY(7px); } to { opacity:1;transform:translateY(0); } }
+      @keyframes wire { to { stroke-dashoffset:-239; } }
+      @keyframes light { 0%,100% { opacity:.38; } 50% { opacity:1; } }
+      @keyframes grow { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+      @keyframes sweep { 0%,100% { stroke-opacity:.15; } 50% { stroke-opacity:.8; } }
+      @media(prefers-reduced-motion:reduce) { * { animation:none !important; } }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="546" height="170" rx="17" fill="url(#surface)" stroke="#ffc872" stroke-opacity=".40" stroke-width="2"/>
+  <rect x="2" y="2" width="544" height="168" rx="16" fill="url(#grid)"/>
+  <path d="M22 24h37m-37 1v24m504 97h-37m37-1v-24" fill="none" stroke="#ffc872" stroke-width="2" class="sweep" style="--delay:-2.4000000000000004s"/>
+  <g class="arrive" style="--delay:0.30000000000000004s"><text x="33" y="58" fill="#ebfff3" font-size="29" font-weight="700">DSA in Java</text><text x="34" y="90" fill="#accaBC" font-size="18">Java practice for data structures</text><text x="34" y="113" fill="#accaBC" font-size="18">and algorithms.</text><text x="34" y="143" fill="#ffc872" font-size="16" font-weight="600">Java  ·  Data structures  ·  Algorithms</text></g>
+  <path d="M342 34h91l13 11h70" fill="none" stroke="#ffc872" stroke-opacity=".4"/><path d="M342 34h91l13 11h70" fill="none" stroke="#ffc872" stroke-width="2" class="wire" style="--speed:6.800000000000001s"/>
+</svg>

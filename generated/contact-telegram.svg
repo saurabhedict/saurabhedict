@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="348" height="100" viewBox="0 0 348 100" role="img" aria-labelledby="title">
+  <title id="title">Telegram: @saurabhedict</title>
+  <defs>
+    <linearGradient id="surface" x2="1" y2="1"><stop stop-color="#050907"/><stop offset="1" stop-color="#102218"/></linearGradient>
+    <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><path d="M21 0H0V21" fill="none" stroke="#bc9dff" stroke-opacity=".075"/></pattern>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; }
+      .arrive { animation: arrive .62s cubic-bezier(.18,.78,.22,1) var(--delay,.04s) both; }
+      .wire { stroke-dasharray: 17 222; animation: wire var(--speed,5s) linear infinite; }
+      .light { animation: light 2.8s ease-in-out var(--delay,0s) infinite; }
+      .meter { transform-box:fill-box; transform-origin:left center; animation: grow 1.45s ease-out var(--delay,.05s) both; }
+      .sweep { animation: sweep 5.5s ease-in-out var(--delay,0s) infinite; }
+      @keyframes arrive { from { opacity:0;transform:translateY(7px); } to { opacity:1;transform:translateY(0); } }
+      @keyframes wire { to { stroke-dashoffset:-239; } }
+      @keyframes light { 0%,100% { opacity:.38; } 50% { opacity:1; } }
+      @keyframes grow { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+      @keyframes sweep { 0%,100% { stroke-opacity:.15; } 50% { stroke-opacity:.8; } }
+      @media(prefers-reduced-motion:reduce) { * { animation:none !important; } }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="346" height="98" rx="17" fill="url(#surface)" stroke="#bc9dff" stroke-opacity=".40" stroke-width="2"/>
+  <rect x="2" y="2" width="344" height="96" rx="16" fill="url(#grid)"/>
+  <rect x="14" y="13" width="36" height="36" rx="10" fill="#bc9dff" fill-opacity=".12" class="light"/>
+  <path d="M20 30l22-9-5 19-7-6-4 3v-6l10-6-14 6z" fill="none" stroke="#bc9dff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="arrive"><text x="63" y="39" fill="#ebfff3" font-size="25" font-weight="700">Telegram</text><text x="20" y="76" fill="#bc9dff" font-size="20">@saurabhedict</text></g>
+  <path d="M274 33h44m-8-8 8 8-8 8" fill="none" stroke="#bc9dff" stroke-width="2" class="sweep"/>
+</svg>
