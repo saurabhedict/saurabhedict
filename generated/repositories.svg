@@ -24,23 +24,23 @@
   <text x="72" y="72" font-size="14" fill="#a9cbbb">Repository</text><text x="478" y="72" font-size="14" fill="#a9cbbb">Language</text><text x="662" y="72" font-size="14" fill="#a9cbbb">Stars</text><text x="743" y="72" font-size="14" fill="#a9cbbb">Forks</text><text x="827" y="72" font-size="14" fill="#a9cbbb">Open items</text><text x="933" y="72" font-size="14" fill="#a9cbbb">Last push</text>
   <g class="enter" style="--delay:0.000s">
     <rect x="39" y="83" width="1042" height="40" rx="8" fill="#0a1510" stroke="#203b2c"/>
-    <circle cx="58" cy="102" r="4" fill="#ffd270" class="signal" style="--delay:0s"/>
-    <text x="72" y="107" fill="#e4fff0" font-size="17" font-weight="700">saurabhedict</text>
-    <text x="478" y="107" fill="#ffd270" font-size="16">JavaScript</text>
+    <circle cx="58" cy="102" r="4" fill="#ffb079" class="signal" style="--delay:0s"/>
+    <text x="72" y="107" fill="#e4fff0" font-size="17" font-weight="700">DSA-JAVA</text>
+    <text x="478" y="107" fill="#ffb079" font-size="16">Java</text>
     <text x="662" y="107" fill="#ffcf7a" font-size="16">0</text>
     <text x="743" y="107" fill="#77e4ff" font-size="16">0</text>
     <text x="827" y="107" fill="#bca6ff" font-size="16">0</text>
-    <text x="933" y="107" fill="#c1e2d1" font-size="15" class="mono">2026-12-18</text>
+    <text x="933" y="107" fill="#c1e2d1" font-size="15" class="mono">2026-12-19</text>
   </g>
   <g class="enter" style="--delay:0.045s">
     <rect x="39" y="128" width="1042" height="40" rx="8" fill="#0e1c15" stroke="#203b2c"/>
-    <circle cx="58" cy="147" r="4" fill="#ffb079" class="signal" style="--delay:-0.46s"/>
-    <text x="72" y="152" fill="#e4fff0" font-size="17" font-weight="700">DSA-JAVA</text>
-    <text x="478" y="152" fill="#ffb079" font-size="16">Java</text>
+    <circle cx="58" cy="147" r="4" fill="#ffd270" class="signal" style="--delay:-0.46s"/>
+    <text x="72" y="152" fill="#e4fff0" font-size="17" font-weight="700">saurabhedict</text>
+    <text x="478" y="152" fill="#ffd270" font-size="16">JavaScript</text>
     <text x="662" y="152" fill="#ffcf7a" font-size="16">0</text>
     <text x="743" y="152" fill="#77e4ff" font-size="16">0</text>
     <text x="827" y="152" fill="#bca6ff" font-size="16">0</text>
-    <text x="933" y="152" fill="#c1e2d1" font-size="15" class="mono">2026-12-18</text>
+    <text x="933" y="152" fill="#c1e2d1" font-size="15" class="mono">2026-12-19</text>
   </g>
   <g class="enter" style="--delay:0.090s">
     <rect x="39" y="173" width="1042" height="40" rx="8" fill="#0a1510" stroke="#203b2c"/>
