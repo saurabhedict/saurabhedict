@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="676" viewBox="0 0 1120 676" role="img" aria-labelledby="title">
-  <title id="title">Saurabh Tiwari, Software Engineer. Public repositories: 25. Followers: 7. Following: 12. Contributions: 1,571. Commit contributions: 1,337. 0 pull requests   ·   0 reviews   ·   0 issues.</title>
+  <title id="title">Saurabh Tiwari, Software Engineer. Public repositories: 25. Followers: 7. Following: 13. Contributions: 1,571. Commit contributions: 1,337. 0 pull requests   ·   0 reviews   ·   0 issues.</title>
   <defs>
     <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#050806"/><stop offset="1" stop-color="#0a1c13"/></linearGradient>
     <linearGradient id="line"><stop stop-color="#8bffa7"/><stop offset=".55" stop-color="#57eadc"/><stop offset="1" stop-color="#b59bff"/></linearGradient>
@@ -49,8 +49,8 @@
     <rect x="464" y="277" width="192" height="97" rx="13" fill="#0b1710" stroke="#2d4e3c"/>
     <text x="480" y="305" font-size="16" fill="#c2dfd1">Following</text>
     <clipPath id="count2"><rect x="479" y="315" width="157" height="41"/></clipPath>
-    <g clip-path="url(#count2)"><g class="digits" style="--count-delay:2.24s"><text x="480" y="350" font-size="41" font-weight="800" fill="#b59bff">0</text><text x="480" y="395" font-size="41" font-weight="800" fill="#b59bff">2</text><text x="480" y="440" font-size="41" font-weight="800" fill="#b59bff">5</text><text x="480" y="485" font-size="41" font-weight="800" fill="#b59bff">7</text><text x="480" y="530" font-size="41" font-weight="800" fill="#b59bff">10</text><text x="480" y="575" font-size="41" font-weight="800" fill="#b59bff">12</text></g>
-      <text class="static-count" x="480" y="350" font-size="41" font-weight="800" fill="#b59bff">12</text></g>
+    <g clip-path="url(#count2)"><g class="digits" style="--count-delay:2.24s"><text x="480" y="350" font-size="41" font-weight="800" fill="#b59bff">0</text><text x="480" y="395" font-size="41" font-weight="800" fill="#b59bff">2</text><text x="480" y="440" font-size="41" font-weight="800" fill="#b59bff">5</text><text x="480" y="485" font-size="41" font-weight="800" fill="#b59bff">8</text><text x="480" y="530" font-size="41" font-weight="800" fill="#b59bff">11</text><text x="480" y="575" font-size="41" font-weight="800" fill="#b59bff">13</text></g>
+      <text class="static-count" x="480" y="350" font-size="41" font-weight="800" fill="#b59bff">13</text></g>
     <circle cx="636" cy="297" r="4" fill="#b59bff" class="signal" style="--delay:-1.4s"/>
   </g>
   <g class="enter" style="--delay:2.26s">
