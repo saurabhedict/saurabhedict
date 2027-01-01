@@ -4,7 +4,7 @@ Sorted by last push. Open items include issues and pull requests.
 
 | Repository | Description | Language | Stars | Forks | Open items | Last push |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- |
-| [DSA-JAVA](https://github.com/saurabhedict/DSA-JAVA) | Learning DSA in java. | Java | 0 | 0 | 0 | 2026-12-31 |
+| [DSA-JAVA](https://github.com/saurabhedict/DSA-JAVA) | Learning DSA in java. | Java | 0 | 0 | 0 | 2027-01-01 |
 | [saurabhedict](https://github.com/saurabhedict/saurabhedict) | GitHub profile and selected projects | JavaScript | 0 | 0 | 0 | 2026-12-31 |
 | [neetcode-submissions](https://github.com/saurabhedict/neetcode-submissions) | My NeetCode.io problem submissions | Java | 0 | 0 | 0 | 2026-12-29 |
 | [x-algorithm](https://github.com/saurabhedict/x-algorithm) (fork) | Algorithm powering the For You feed on X | — | 0 | 0 | 0 | 2026-12-19 |
