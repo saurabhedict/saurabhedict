@@ -4,8 +4,9 @@ Sorted by last push. Open items include issues and pull requests.
 
 | Repository | Description | Language | Stars | Forks | Open items | Last push |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- |
-| [DSA-JAVA](https://github.com/saurabhedict/DSA-JAVA) | Learning DSA in java. | Java | 0 | 0 | 0 | 2027-01-01 |
+| [PashuMitra](https://github.com/saurabhedict/PashuMitra) | An Odoo-based pet care and veterinary clinic management system integrating appointments, medical records, grooming, boarding, inventory, billing, and analytics. | Python | 0 | 0 | 0 | 2027-01-02 |
 | [saurabhedict](https://github.com/saurabhedict/saurabhedict) | GitHub profile and selected projects | JavaScript | 0 | 0 | 0 | 2027-01-01 |
+| [DSA-JAVA](https://github.com/saurabhedict/DSA-JAVA) | Learning DSA in java. | Java | 0 | 0 | 0 | 2027-01-01 |
 | [neetcode-submissions](https://github.com/saurabhedict/neetcode-submissions) | My NeetCode.io problem submissions | Java | 0 | 0 | 0 | 2026-12-29 |
 | [x-algorithm](https://github.com/saurabhedict/x-algorithm) (fork) | Algorithm powering the For You feed on X | — | 0 | 0 | 0 | 2026-12-19 |
 | [adk-agent](https://github.com/saurabhedict/adk-agent) | Google ADK + MCP agent that generates architecture diagrams, sequence/ER diagrams &amp; posts from a prompt. A runnable ADK MCP tools example over Streamable HTTP with header auth. | Python | 0 | 0 | 0 | 2026-11-17 |
